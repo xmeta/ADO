@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "architecture": "synthetic:G0",
+  "manifest": "synthetic:comparison-v1",
+  "budget": 5,
+  "domains": [
+    "control",
+    "databases",
+    "formal-methods"
+  ],
+  "gaps": [
+    {
+      "id": "adaptivity",
+      "direction": "max",
+      "target": 1,
+      "current": 0.4
+    },
+    {
+      "id": "latency",
+      "direction": "min",
+      "target": 10,
+      "current": 20
+    },
+    {
+      "id": "transfer",
+      "direction": "max",
+      "target": 1,
+      "current": null
+    }
+  ],
+  "coverage": [
+    {
+      "gap": "adaptivity",
+      "domain": "control",
+      "searched": true
+    }
+  ],
+  "candidates": [
+    {
+      "id": "study-scheduling",
+      "architecture": "synthetic:G0",
+      "gap": "adaptivity",
+      "domain": "databases",
+      "approved": true,
+      "cost": 2,
+      "gain": 0.5,
+      "information": 0.9,
+      "novelty": 0.8,
+      "risk": 0.1
+    },
+    {
+      "id": "study-adaptive",
+      "architecture": "synthetic:G0",
+      "gap": "adaptivity",
+      "domain": "control",
+      "approved": true,
+      "cost": 3,
+      "gain": 0.8,
+      "information": 0.5,
+      "novelty": 0.4,
+      "risk": 0.1
+    },
+    {
+      "id": "unapproved",
+      "architecture": "synthetic:G0",
+      "gap": "latency",
+      "domain": "control",
+      "approved": false,
+      "cost": 1,
+      "gain": 1,
+      "information": 1,
+      "novelty": 1,
+      "risk": 0
+    },
+    {
+      "id": "too-expensive",
+      "architecture": "synthetic:G0",
+      "gap": "latency",
+      "domain": "control",
+      "approved": true,
+      "cost": 6,
+      "gain": 1,
+      "information": 1,
+      "novelty": 1,
+      "risk": 0
+    }
+  ],
+  "objectives": [
+    {
+      "id": "quality",
+      "direction": "max"
+    },
+    {
+      "id": "cost",
+      "direction": "min"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "G0",
+      "manifest": "synthetic:comparison-v1",
+      "values": {
+        "quality": 0.7,
+        "cost": 5
+      }
+    },
+    {
+      "id": "G1",
+      "manifest": "synthetic:comparison-v1",
+      "values": {
+        "quality": 0.8,
+        "cost": 4
+      }
+    },
+    {
+      "id": "G2",
+      "manifest": "synthetic:comparison-v1",
+      "values": {
+        "quality": 0.9,
+        "cost": 6
+      }
+    },
+    {
+      "id": "missing",
+      "manifest": "synthetic:comparison-v1",
+      "values": {
+        "quality": null,
+        "cost": 1
+      }
+    },
+    {
+      "id": "other",
+      "manifest": "other",
+      "values": {
+        "quality": 1,
+        "cost": 1
+      }
+    }
+  ]
+}
